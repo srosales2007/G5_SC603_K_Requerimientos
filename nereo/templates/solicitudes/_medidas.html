@@ -1,0 +1,13 @@
+<div class="col-md-4"><label class="form-label req">Tipo de piscina</label><select class="form-select"><option>RESIDENCIAL</option><option selected>CONDOMINIO</option><option>HOTEL</option><option>DEPORTIVA</option></select></div>
+<div class="col-md-4"><label class="form-label">Forma</label><select class="form-select"><option selected>RECTANGULAR</option><option>OVALADA</option><option>LIBRE</option></select></div>
+<div class="col-md-4"><label class="form-label req">Presupuesto (US$)</label><input class="form-control" value="28 000,00"></div>
+<div class="col-6 col-md-3"><label class="form-label req">Largo (m)</label><input class="form-control" value="10,00"><div class="form-text">2 a 50</div></div>
+<div class="col-6 col-md-3"><label class="form-label req">Ancho (m)</label><input class="form-control" value="5,00"><div class="form-text">2 a 25</div></div>
+<div class="col-6 col-md-3"><label class="form-label">Profundidad mín. (m)</label><input class="form-control" value="1,20"><div class="form-text">0,5 a 3</div></div>
+<div class="col-6 col-md-3"><label class="form-label req">Profundidad máx. (m)</label><input class="form-control" value="1,80"><div class="form-text">0,5 a 5</div></div>
+<div class="col-md-4"><label class="form-label req">Provincia</label><select class="form-select">{% for p in D.PROVINCIAS %}<option {% if p == 'Heredia' %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label">Cantón</label><select class="form-select"><option>Santo Domingo</option></select></div>
+<div class="col-md-4 d-flex align-items-end gap-4 pb-2">
+  <div class="form-check form-switch"><input class="form-check-input" type="checkbox"><label class="form-check-label">Calefacción</label></div>
+  <div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Iluminación</label></div></div>
+<div class="col-12"><label class="form-label">Comentarios</label><textarea class="form-control" rows="2" maxlength="1000">Piscina comunal para 24 casas, con zona de niños de poca profundidad.</textarea><div class="form-text">Máximo 1000 caracteres</div></div>

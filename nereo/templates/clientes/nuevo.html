@@ -1,0 +1,21 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Nuevo cliente{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'clientes:lista' %}">Clientes</a>&nbsp;/&nbsp;Nuevo cliente</nav>
+<h1 class="mb-3">Nuevo cliente</h1>
+<div class="nr-card"><div class="card-b">
+<div class="alert alert-warning py-2 d-flex gap-2 align-items-center"><i class="bi bi-exclamation-triangle"></i>Complete los campos obligatorios</div>
+<div class="row g-3">
+  <div class="col-md-6"><label class="form-label req">Nombre</label><input class="form-control" value="Residencial Los Lagos"></div>
+  <div class="col-md-3"><label class="form-label req">Tipo de cliente</label><select class="form-select"><option>PERSONA</option><option selected>EMPRESA</option></select></div>
+  <div class="col-md-3"><label class="form-label req">Identificación</label><input class="form-control" value="3101998877"><div class="form-text">Física 9 dígitos · jurídica 10</div></div>
+  <div class="col-md-4"><label class="form-label req">Correo</label><input class="form-control" value="admin@loslagos.cr"></div>
+  <div class="col-md-4"><label class="form-label req">Teléfono</label><input class="form-control is-invalid" value=""><div class="invalid-feedback">Este campo es obligatorio</div></div>
+  <div class="col-md-4"><label class="form-label req">Provincia</label><select class="form-select">{% for p in D.PROVINCIAS %}<option {% if p == 'Heredia' %}selected{% endif %}>{{ p }}</option>{% endfor %}</select></div>
+  <div class="col-md-4"><label class="form-label">Cantón</label><select class="form-select"><option>Heredia</option></select></div>
+  <div class="col-md-8"><label class="form-label">Dirección</label><input class="form-control" value="150 m norte de la iglesia de San Francisco" maxlength="200"></div>
+  <div class="col-12"><label class="form-label">Observaciones</label><textarea class="form-control" rows="2" maxlength="500"></textarea></div>
+</div>
+<div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top"><a href="{% url 'clientes:lista' %}" class="btn btn-outline-secondary">Cancelar</a><button class="btn btn-primary"><i class="bi bi-check2"></i> Guardar</button></div>
+</div></div>
+{% endblock %}

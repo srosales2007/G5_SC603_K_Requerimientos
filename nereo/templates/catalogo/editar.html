@@ -1,0 +1,11 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Editar producto{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'catalogo:lista' %}">Catálogo</a>&nbsp;/&nbsp;BOM-150</nav>
+<div class="d-flex align-items-center mb-3"><h1 class="mb-0">Editar producto</h1><button class="btn btn-outline-danger ms-auto"><i class="bi bi-trash3"></i> Desactivar</button></div>
+<div class="alert alert-warning py-2 d-flex gap-2 align-items-center"><i class="bi bi-exclamation-triangle"></i>El nuevo precio no cambia las 2 cotizaciones vigentes que incluyen este producto</div>
+<div class="nr-card"><div class="card-b">
+{% include 'catalogo/_form.html' with codigo='BOM-150' nombre='Bomba Hayward Super Pump 1.5 HP' cat='BOMBAS' marca='Hayward' costo='310,00' venta='445,00' minimo='5' desc='Bomba autocebante de 1,5 HP, 115/230 V, para piscinas de hasta 80 m³.' %}
+<div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top"><a href="{% url 'catalogo:lista' %}" class="btn btn-outline-secondary">Cancelar</a><button class="btn btn-primary"><i class="bi bi-check2"></i> Guardar cambios</button></div>
+</div></div>
+{% endblock %}

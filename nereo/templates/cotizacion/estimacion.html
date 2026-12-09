@@ -1,0 +1,28 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Estimación Nereo{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'solicitudes:lista' %}">Solicitudes</a>&nbsp;/&nbsp;SOL-2026-00145&nbsp;/&nbsp;Estimación</nav>
+{% with paso=2 %}{% include 'cotizacion/_pasos.html' %}{% endwith %}
+<div class="d-flex align-items-start mb-3 gap-3 flex-wrap">
+  <div><h1 class="mb-0">Estimación de materiales</h1><p class="text-muted mb-0">Condominio Vista Real · CONDOMINIO · RECTANGULAR 10,00 × 5,00 m · prof. 1,20–1,80 m · Santo Domingo, Heredia</p></div>
+  <div class="ms-auto d-flex gap-2"><button class="btn btn-outline-primary"><i class="bi bi-arrow-repeat"></i> Regenerar</button><a href="{% url 'cotizacion:alternativas' %}" class="btn btn-primary">Ver alternativas <i class="bi bi-arrow-right"></i></a></div>
+</div>
+<div class="alert alert-success py-2 d-flex gap-2 align-items-center"><i class="bi bi-check-circle"></i>Estimación generada. Revise las cantidades antes de cotizar</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Volumen</div><div class="v">75,00 m³</div></div></div>
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Área a revestir</div><div class="v">86,50 m²</div></div></div>
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Confianza de la estimación</div><div class="v text-success">86 %</div><div class="progress mt-1" style="height:6px"><div class="progress-bar bg-success" style="width:86%"></div></div></div></div>
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Subtotal estimado</div><div class="v">US$ 6 453,25</div><div class="l">₡3 280 509 · 1,1 s</div></div></div>
+</div>
+<div class="nr-card">
+<div class="card-h"><h2 class="mb-0">Lista de materiales</h2><span class="chip"><i class="bi bi-geo-alt"></i>Ajustado por zona: Santo Domingo</span></div>
+<table class="table mb-0"><thead><tr><th>Producto</th><th>Categoría</th><th class="text-end">Cantidad</th><th>Unidad</th><th class="text-end">Precio unit. US$</th><th class="text-end">Subtotal US$</th><th>Disponible (3 bodegas)</th><th></th></tr></thead><tbody>
+{% for l in D.ESTIMACION %}
+<tr class="{% if l.disp < 3 %}fila-naranja{% endif %}"><td class="fw-semibold">{{ l.prod }}{% if l.aj %} <span class="chip ms-1" style="font-size:11px"><i class="bi bi-thermometer-sun"></i>Ajustado por zona</span>{% endif %}</td><td>{{ l.cat }}</td><td class="text-end"><input class="form-control form-control-sm text-end d-inline-block" style="width:84px" value="{{ l.cant }}"></td><td>{{ l.und }}</td><td class="text-end">{{ l.pu }}</td><td class="text-end">{{ l.sub }}</td>
+<td>{% if l.disp < 3 %}<span class="text-warning fw-semibold"><i class="bi bi-exclamation-triangle"></i> Disponible: {{ l.disp }}</span>{% else %}{{ l.disp }}{% endif %}</td>
+<td class="text-end">{% if l.disp < 3 %}<button class="btn btn-sm btn-acento">Sustituir</button>{% endif %}</td></tr>
+{% endfor %}
+</tbody></table>
+<div class="card-b py-2 text-muted" style="font-size:12.5px"><i class="bi bi-info-circle"></i> Los cambios de cantidad se guardan como ajuste del asesor y sirven para reentrenar a Nereo. Si el modelo no responde en 15 s, se usa el cálculo por reglas.</div>
+</div>
+{% endblock %}

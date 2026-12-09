@@ -1,0 +1,22 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Traslado entre bodegas{% endblock %}
+{% block contenido %}
+<h1 class="mb-1">Inventario</h1><p class="text-muted">Mueva material entre Montenegro, El Rey y Santa Ana sin errores de registro.</p>
+{% with tab='t' %}{% include 'inventario/_tabs.html' %}{% endwith %}
+<div class="alert alert-success py-2 d-flex gap-2 align-items-center"><i class="bi bi-check-circle"></i>Traslado TRA-2026-00020 registrado: 17 unidades de SANTA ANA a MONTENEGRO</div>
+<div class="row g-3">
+<div class="col-lg-7"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Nuevo traslado</h2></div><div class="card-b"><div class="row g-3">
+  <div class="col-12"><label class="form-label req">Producto</label><select class="form-select"><option>REV-AZ20 · Azulejo vítreo azul 2x2 cm (METRO2)</option></select></div>
+  <div class="col-md-6"><label class="form-label req">Bodega de origen</label><select class="form-select"><option>SANTA ANA</option><option>EL REY</option></select><div class="form-text">Solo bodegas con disponible mayor a 0</div></div>
+  <div class="col-md-6"><label class="form-label req">Bodega de destino</label><select class="form-select"><option>MONTENEGRO</option></select></div>
+  <div class="col-md-4"><label class="form-label req">Cantidad</label><input class="form-control" value="17"></div>
+  <div class="col-md-8"><label class="form-label">Observación</label><input class="form-control" value="Completa la venta VEN-2026-00052"></div>
+</div>
+<div class="d-flex gap-2 mt-3"><button class="btn btn-sm btn-outline-primary"><i class="bi bi-plus-circle"></i> Agregar línea</button><button class="btn btn-primary ms-auto"><i class="bi bi-arrow-left-right"></i> Registrar traslado</button></div></div></div></div>
+<div class="col-lg-5"><div class="nr-card"><div class="card-h"><h2 class="mb-0">¿Dónde hay material?</h2></div>
+<table class="table mb-0"><thead><tr><th>Bodega</th><th class="text-end">Existencia</th><th class="text-end">Disponible</th></tr></thead><tbody>
+<tr><td>MONTENEGRO</td><td class="text-end">55</td><td class="text-end">0</td></tr>
+<tr class="table-success"><td>SANTA ANA</td><td class="text-end">40</td><td class="text-end fw-semibold">23</td></tr>
+<tr><td>EL REY</td><td class="text-end">0</td><td class="text-end">0</td></tr></tbody></table></div></div>
+</div>
+{% endblock %}

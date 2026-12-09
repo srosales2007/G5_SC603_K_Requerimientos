@@ -1,0 +1,76 @@
+/* Nereo · capa de presentación · datos de diseño del DN01 (sección 4.5.2) */
+@font-face{font-family:Poppins;font-weight:400;src:url(../vendor/fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;src:url(../vendor/fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:600;src:url(../vendor/fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:700;src:url(../vendor/fonts/poppins-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:400;src:url(../vendor/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;src:url(../vendor/fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;src:url(../vendor/fonts/inter-latin-600-normal.woff2) format('woff2')}
+:root{
+  --nr-primario:#0B3C5D; --nr-secundario:#1CA7B8; --nr-acento:#F2A541; --nr-enlace:#0E7C86;
+  --nr-fondo:#F5FAFC; --nr-texto:#1F2933; --nr-exito:#2E9E5B; --nr-advertencia:#E0A100; --nr-error:#D64545;
+  --bs-body-font-family:Inter,system-ui,sans-serif; --bs-body-color:var(--nr-texto); --bs-body-bg:var(--nr-fondo);
+  --bs-primary:#0B3C5D; --bs-primary-rgb:11,60,93; --bs-success:#2E9E5B; --bs-success-rgb:46,158,91;
+  --bs-danger:#D64545; --bs-danger-rgb:214,69,69; --bs-warning:#E0A100; --bs-warning-rgb:224,161,0;
+  --bs-info:#1CA7B8; --bs-info-rgb:28,167,184; --bs-link-color:#0E7C86; --bs-link-color-rgb:14,124,134; --bs-link-hover-color:#0B3C5D;
+}
+body{font-size:15px;line-height:1.5}
+h1,h2,h3,h4,h5,.h1,.h2,.h3,.h4,.h5,.brand{font-family:Poppins,sans-serif;color:var(--nr-primario)}
+h1,.h1{font-size:28px;font-weight:600} h2,.h2{font-size:20px;font-weight:500} h3,.h3{font-size:17px;font-weight:500}
+a{font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
+.btn-primary{--bs-btn-bg:#0B3C5D;--bs-btn-border-color:#0B3C5D;--bs-btn-hover-bg:#08304a;--bs-btn-hover-border-color:#08304a;--bs-btn-active-bg:#062538}
+.btn-outline-primary{--bs-btn-color:#0B3C5D;--bs-btn-border-color:#0B3C5D;--bs-btn-hover-bg:#0B3C5D;--bs-btn-hover-border-color:#0B3C5D}
+.btn-acento{background:#F2A541;border-color:#F2A541;color:#1F2933;font-weight:600} .btn-acento:hover{background:#e0942f;border-color:#e0942f}
+.btn-info{--bs-btn-bg:#1CA7B8;--bs-btn-border-color:#1CA7B8;--bs-btn-color:#fff;--bs-btn-hover-bg:#168d9b;--bs-btn-hover-color:#fff}
+.text-primary{color:#0B3C5D!important} .bg-primary{background:#0B3C5D!important} .text-secundario{color:#1CA7B8} .bg-secundario{background:#1CA7B8}
+.bg-acento{background:#F2A541!important}
+/* Layout interno */
+.nr-shell{display:flex;min-height:100vh}
+.nr-sidebar{flex:0 0 248px;width:248px;min-height:100vh;background:var(--nr-primario);color:#cfe3ee;padding:18px 12px}
+.nr-sidebar .brand{color:#fff;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px;padding:0 10px 4px}
+.nr-sidebar .sub{font-size:12px;color:#8fb6cc;padding:0 10px 14px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:10px}
+.nr-sidebar .sec{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#7fa7bd;padding:12px 12px 4px}
+.nr-sidebar a{display:flex;align-items:center;gap:12px;color:#dbeaf2;font-weight:500;padding:8px 12px;border-radius:8px;font-size:14.5px}
+.nr-sidebar a i{font-size:18px;width:22px;text-align:center}
+.nr-sidebar a:hover{background:rgba(255,255,255,.08);text-decoration:none;color:#fff}
+.nr-sidebar a.active{background:var(--nr-secundario);color:#fff}
+.nr-main{flex:1;min-width:0;min-height:100vh}
+.nr-top{background:#fff;border-bottom:1px solid #e3edf2;height:62px;display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:10}
+.nr-content{padding:26px 28px 40px}
+.nr-card{background:#fff;border:1px solid #e3edf2;border-radius:12px;box-shadow:0 1px 2px rgba(11,60,93,.04)}
+.nr-card .card-h{padding:14px 18px;border-bottom:1px solid #edf3f6;display:flex;align-items:center;justify-content:space-between}
+.nr-card .card-b{padding:18px}
+.kpi{padding:16px 18px} .kpi .v{font-family:Poppins;font-size:26px;font-weight:600;color:var(--nr-primario)} .kpi .l{font-size:12.5px;color:#5d6b78}
+.kpi i{font-size:22px}
+.table{--bs-table-bg:transparent;font-size:14px} .table thead th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:#5d6b78;font-weight:600;background:#f3f8fb;border-bottom:1px solid #dde8ee}
+.table td{vertical-align:middle}
+.form-label{font-weight:500;font-size:13.5px;margin-bottom:4px} .req::after{content:" *";color:var(--nr-error)}
+.form-control,.form-select{font-size:14.5px} .form-control:focus,.form-select:focus{border-color:#1CA7B8;box-shadow:0 0 0 .2rem rgba(28,167,184,.2)}
+.badge-estado{font-weight:600;font-size:11.5px;padding:5px 9px;border-radius:20px}
+.b-nueva{background:#e6f6f8;color:#0E7C86} .b-proceso{background:#e7eef4;color:#0B3C5D} .b-cotizada{background:#fdf1e1;color:#a2650f}
+.b-aprobada{background:#e4f4ea;color:#2E9E5B} .b-rechazada{background:#fbe8e8;color:#D64545} .b-vencida{background:#eceff2;color:#5d6b78} .b-borrador{background:#f1f1f1;color:#666}
+.fila-roja td{background:#fdf0f0!important}
+.fila-naranja td{background:#fff6e6!important}
+.breadcrumb{font-size:13px;margin-bottom:6px}
+.nr-help{color:#0E7C86;font-size:20px}
+.alt-card{border:2px solid #e3edf2;border-radius:14px;background:#fff;height:100%}
+.alt-card.recomendada{border-color:#2E9E5B;box-shadow:0 0 0 4px rgba(46,158,91,.12)}
+.alt-card .h{padding:14px 18px;border-bottom:1px solid #edf3f6}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#eef6f9;color:#0B3C5D;border-radius:20px;padding:4px 10px;font-size:12.5px;font-weight:500}
+.stepper{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap} .stepper .s{flex:1;min-width:130px;background:#fff;border:1px solid #e3edf2;border-radius:10px;padding:8px 12px;font-size:13px;color:#5d6b78}
+.stepper .s b{display:block;color:#0B3C5D;font-family:Poppins;font-weight:500} .stepper .s.on{border-color:#1CA7B8;background:#e9f7f9} .stepper .s.done{border-color:#2E9E5B}
+/* Público (página web de CR Piscinas) */
+.pub-head{background:#fff;border-bottom:1px solid #e3edf2}
+.pub-hero{background:linear-gradient(135deg,#0B3C5D 0%,#0E7C86 60%,#1CA7B8 100%);color:#fff;padding:42px 0 90px}
+.pub-hero h1{color:#fff}
+.pub-foot{background:#0B3C5D;color:#cfe3ee;font-size:13.5px;padding:22px 0;margin-top:40px} .pub-foot a{color:#fff}
+.login-wrap{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+.login-side{background:linear-gradient(160deg,#0B3C5D 0%,#0E7C86 70%,#1CA7B8 100%);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between}
+.login-side h1{color:#fff;font-size:34px}
+.wave{opacity:.18}
+.pdf-page{background:#fff;width:820px;margin:0 auto;box-shadow:0 4px 24px rgba(0,0,0,.12);padding:44px 48px;font-size:13px}
+.pdf-page table{font-size:12px}
+@media (max-width: 900px){
+  .nr-sidebar{display:none} .nr-content{padding:16px} .nr-top{padding:0 14px;gap:10px} .nr-top .input-group{display:none} .nr-top .btn-salir span{display:none}
+  .login-wrap{grid-template-columns:1fr} .login-side{display:none}
+}

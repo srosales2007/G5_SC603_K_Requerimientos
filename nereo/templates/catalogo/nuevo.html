@@ -1,0 +1,10 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Nuevo producto{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'catalogo:lista' %}">Catálogo</a>&nbsp;/&nbsp;Nuevo producto</nav>
+<h1 class="mb-3">Nuevo producto</h1>
+<div class="nr-card"><div class="card-b">
+{% include 'catalogo/_form.html' with codigo='CAL-BC70' nombre='Bomba de calor 70 000 BTU' cat='CALEFACCION' marca='Hayward' costo='2 450,00' venta='2 300,00' minimo='2' pv_cls='is-invalid' desc='Para piscinas de hasta 90 m³, compresor scroll, panel digital.' %}
+<div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top"><a href="{% url 'catalogo:lista' %}" class="btn btn-outline-secondary">Cancelar</a><button class="btn btn-primary"><i class="bi bi-check2"></i> Guardar</button></div>
+</div></div>
+{% endblock %}

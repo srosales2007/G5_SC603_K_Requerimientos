@@ -1,0 +1,10 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Clientes{% endblock %}
+{% block contenido %}
+<div class="d-flex align-items-center mb-3"><div><h1 class="mb-0">Clientes</h1><p class="text-muted mb-0">Busque por nombre, identificación o correo (mínimo 3 caracteres).</p></div>
+<a href="{% url 'clientes:nuevo' %}" class="btn btn-primary ms-auto"><i class="bi bi-plus-circle"></i> Registrar cliente</a></div>
+<div class="nr-card"><div class="card-h"><div class="input-group" style="max-width:380px"><span class="input-group-text bg-white"><i class="bi bi-search"></i></span><input class="form-control" placeholder="Buscar"></div><span class="text-muted" style="font-size:13px">5 clientes</span></div>
+<table class="table mb-0"><thead><tr><th>Nombre</th><th>Tipo</th><th>Identificación</th><th>Teléfono</th><th>Correo</th><th>Ubicación</th><th class="text-end">Cotizaciones</th><th class="text-end"></th></tr></thead><tbody>
+{% for c in D.CLIENTES %}<tr><td class="fw-semibold">{{ c.nombre }}</td><td>{{ c.tipo }}</td><td>{{ c.ident }}</td><td>{{ c.tel }}</td><td>{{ c.correo }}</td><td>{{ c.canton }}, {{ c.prov }}</td><td class="text-end">{{ c.cot }}</td><td class="text-end"><a href="{% url 'clientes:ficha' %}" class="btn btn-sm btn-outline-primary">Ver ficha</a></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Reservas{% endblock %}
+{% block contenido %}
+<h1 class="mb-1">Reservas</h1><p class="text-muted">Productos apartados al recibir el adelanto. Plazo máximo: un mes desde el adelanto. Se liberan solas al vencer.</p>
+{% with tab='r' %}{% include 'inventario/_tabs.html' %}{% endwith %}
+<div class="alert alert-success py-2 d-flex gap-2 align-items-center"><i class="bi bi-check-circle"></i>Reserva extendida hasta 08/01/2027</div>
+<div class="nr-card"><table class="table mb-0"><thead><tr><th>Reserva</th><th>Cotización</th><th>Cliente</th><th>Bodega</th><th class="text-end">Adelanto US$</th><th>Fecha adelanto</th><th>Vence</th><th class="text-end">Días restantes</th><th>Estado</th><th></th></tr></thead><tbody>
+<tr class="fila-naranja"><td class="fw-semibold">RES-0031</td><td>COT-2026-00084</td><td>Hotel Playa Hermosa</td><td>MONTENEGRO</td><td class="text-end">20 000,00</td><td>13/11/2026</td><td>12/12/2026</td><td class="text-end text-warning fw-semibold">3</td><td><span class="badge-estado b-cotizada">VIGENTE</span></td><td class="text-end"><button class="btn btn-sm btn-outline-secondary" disabled title="Ya tiene 30 días">Extender</button></td></tr>
+<tr><td class="fw-semibold">RES-0034</td><td>COT-2026-00087</td><td>Condominio Vista Real</td><td>MONTENEGRO</td><td class="text-end">8 000,00</td><td>09/12/2026</td><td>08/01/2027</td><td class="text-end">30</td><td><span class="badge-estado b-aprobada">VIGENTE</span></td><td class="text-end"><button class="btn btn-sm btn-outline-primary">Extender</button></td></tr>
+<tr><td class="fw-semibold">RES-0029</td><td>COT-2026-00066</td><td>Mariana Chaves Soto</td><td>EL REY</td><td class="text-end">3 000,00</td><td>28/10/2026</td><td>27/11/2026</td><td class="text-end">—</td><td><span class="badge-estado b-proceso">ENTREGADA</span></td><td></td></tr>
+<tr><td class="fw-semibold">RES-0027</td><td>COT-2026-00061</td><td>José Pablo Arias Mena</td><td>SANTA ANA</td><td class="text-end">1 500,00</td><td>20/10/2026</td><td>05/11/2026</td><td class="text-end">—</td><td><span class="badge-estado b-vencida">VENCIDA</span></td><td></td></tr>
+</tbody></table></div>
+<div class="nr-card mt-3" style="max-width:640px"><div class="card-h"><h2 class="mb-0">Extender reserva RES-0034</h2></div><div class="card-b"><div class="row g-3">
+<div class="col-4"><label class="form-label req">Días adicionales</label><input class="form-control is-invalid" value="5"><div class="invalid-feedback">El plazo máximo de apartado es de un mes</div></div>
+<div class="col-8"><label class="form-label req">Motivo</label><input class="form-control" value="El cliente pidió entregar después de Año Nuevo"></div></div>
+<button class="btn btn-primary mt-3">Extender reserva</button></div></div>
+{% endblock %}

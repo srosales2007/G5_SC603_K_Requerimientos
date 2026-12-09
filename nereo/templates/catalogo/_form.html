@@ -1,0 +1,13 @@
+<div class="row g-3">
+  <div class="col-md-3"><label class="form-label req">Código</label><input class="form-control" value="{{ codigo }}"><div class="form-text">3 a 20 caracteres, único</div></div>
+  <div class="col-md-6"><label class="form-label req">Nombre</label><input class="form-control" value="{{ nombre }}"></div>
+  <div class="col-md-3"><label class="form-label req">Categoría</label><select class="form-select">{% for c in D.CATEGORIAS %}<option {% if c == cat %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><label class="form-label req">Marca</label><input class="form-control" value="{{ marca }}"></div>
+  <div class="col-md-3"><label class="form-label req">Unidad</label><select class="form-select"><option>UNIDAD</option><option>METRO</option><option>METRO2</option><option>KILO</option><option>LITRO</option><option>SACO</option></select></div>
+  <div class="col-md-3"><label class="form-label req">Precio de costo (US$)</label><input class="form-control" value="{{ costo }}"></div>
+  <div class="col-md-3"><label class="form-label req">Precio de venta (US$)</label><input class="form-control {{ pv_cls }}" value="{{ venta }}">{% if pv_cls %}<div class="invalid-feedback">El precio de venta no puede ser menor al costo</div>{% endif %}</div>
+  <div class="col-md-3"><label class="form-label req">Stock mínimo</label><input class="form-control" value="{{ minimo }}"></div>
+  <div class="col-md-3"><label class="form-label">Proveedor</label><select class="form-select"><option>Distribuidora Acuática S.A.</option></select></div>
+  <div class="col-md-6"><label class="form-label">Imagen</label><input type="file" class="form-control"><div class="form-text">JPG o PNG · máximo 2 MB</div></div>
+  <div class="col-12"><label class="form-label">Descripción técnica</label><textarea class="form-control" rows="2">{{ desc }}</textarea></div>
+</div>

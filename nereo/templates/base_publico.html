@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block cuerpo %}
+<header class="pub-head">
+  <div class="container d-flex align-items-center py-3 gap-4">
+    <div class="brand fs-4 fw-bold d-flex align-items-center gap-2"><i class="bi bi-water text-secundario"></i>CR Piscinas</div>
+    <nav class="d-none d-md-flex gap-4 ms-auto" style="font-size:14.5px">
+      <a href="#" class="text-body">Inicio</a><a href="#" class="text-body">Productos</a><a href="#" class="text-body">Proyectos</a>
+      <a href="{% url 'solicitudes:web' %}">Solicitar cotización</a><a href="{% url 'clientes:consulta' %}">Consultar mi cotización</a>
+    </nav>
+  </div>
+</header>
+{% block contenido %}{% endblock %}
+<footer class="pub-foot">
+  <div class="container d-flex flex-wrap gap-4 justify-content-between">
+    <div><i class="bi bi-geo-alt"></i> Montenegro · El Rey · Santa Ana</div>
+    <div><i class="bi bi-telephone"></i> 2222-0000 &nbsp; <i class="bi bi-whatsapp"></i> 8888-0000 &nbsp; <i class="bi bi-envelope"></i> <a href="#">ventas3@crpiscinas.com</a></div>
+    <div><i class="bi bi-facebook"></i> &nbsp;<i class="bi bi-instagram"></i></div>
+  </div>
+</footer>
+{% endblock %}

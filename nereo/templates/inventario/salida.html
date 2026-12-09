@@ -1,0 +1,24 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Salida y ajuste{% endblock %}
+{% block contenido %}
+<h1 class="mb-1">Inventario</h1><p class="text-muted">Entrega de una venta o ajuste por conteo físico.</p>
+{% with tab='s' %}{% include 'inventario/_tabs.html' %}{% endwith %}
+<div class="row g-3">
+<div class="col-lg-7"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Salida por venta</h2><span class="chip">Bodega: MONTENEGRO</span></div><div class="card-b">
+<label class="form-label req">Venta</label><select class="form-select mb-3"><option>VEN-2026-00052 · COT-2026-00084 · Hotel Playa Hermosa</option></select>
+<table class="table"><thead><tr><th></th><th>Producto</th><th class="text-end">Vendido</th><th class="text-end">Entregar</th><th class="text-end">Existencia</th></tr></thead><tbody>
+<tr><td><input class="form-check-input" type="checkbox" checked></td><td>Bomba de calor 50 000 BTU</td><td class="text-end">1</td><td class="text-end"><input class="form-control form-control-sm text-end" style="width:70px;display:inline" value="1"></td><td class="text-end">3</td></tr>
+<tr><td><input class="form-check-input" type="checkbox" checked></td><td>Azulejo vítreo azul 2x2 cm</td><td class="text-end">72</td><td class="text-end"><input class="form-control form-control-sm text-end is-invalid" style="width:70px;display:inline" value="72"></td><td class="text-end text-danger">55</td></tr>
+</tbody></table>
+<div class="alert alert-danger py-2" style="font-size:13.5px"><i class="bi bi-x-circle"></i> Existencia insuficiente en MONTENEGRO: disponible 55. Hay existencia en SANTA ANA (40). <a href="{% url 'inventario:traslado' %}">Solicitar traslado</a></div>
+<button class="btn btn-primary w-100">Registrar salida</button></div></div></div>
+<div class="col-lg-5"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Ajuste de inventario</h2></div><div class="card-b">
+<div class="row g-3"><div class="col-6"><label class="form-label req">Bodega</label><select class="form-select"><option>EL REY</option></select></div>
+<div class="col-6"><label class="form-label req">Producto</label><select class="form-select"><option>VAL-MP2 · Válvula 2"</option></select></div>
+<div class="col-6"><label class="form-label req">Cantidad física</label><input class="form-control" value="20"><div class="form-text">Sistema: 22 · diferencia −2</div></div>
+<div class="col-6"><label class="form-label req">Motivo</label><select class="form-select"><option>CONTEO</option><option>DAÑO</option><option>VENCIMIENTO</option><option>ERROR DE REGISTRO</option></select></div>
+<div class="col-12"><label class="form-label req">Observación</label><textarea class="form-control" rows="2">Dos válvulas con la carcasa quebrada en el conteo mensual.</textarea><div class="form-text">Mínimo 10 caracteres</div></div></div>
+<button class="btn btn-outline-primary w-100 mt-3">Ajustar</button>
+<p class="text-muted mt-2 mb-0" style="font-size:12.5px"><i class="bi bi-shield-lock"></i> Solo ADMINISTRADOR y BODEGUERO pueden ajustar.</p>
+</div></div></div></div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Modelo Nereo{% endblock %}
+{% block contenido %}
+<div class="d-flex align-items-center mb-3"><div><h1 class="mb-0">Modelo Nereo</h1><p class="text-muted mb-0">El agente se reentrena el día 1 de cada mes a las 02:00 con las cotizaciones aprobadas y los ajustes de los asesores.</p></div>
+<button class="btn btn-acento ms-auto"><i class="bi bi-cpu"></i> Reentrenar ahora</button></div>
+<div class="row g-3 mb-3">
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Versión activa</div><div class="v">v5 · Bosque aleatorio</div></div></div>
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Error promedio</div><div class="v text-success">7,8 %</div><div class="l">umbral máximo 15 %</div></div></div>
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Datos de entrenamiento</div><div class="v">1 284</div><div class="l">proyectos históricos + aprobadas</div></div></div>
+  <div class="col-md-3"><div class="nr-card kpi"><div class="l">Nuevas desde el último entrenamiento</div><div class="v">23</div><div class="l">mínimo 20 para reentrenar</div></div></div>
+</div>
+<div class="row g-3">
+<div class="col-lg-7"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Historial de modelos (COT-005)</h2></div>
+<table class="table mb-0"><thead><tr><th>Versión</th><th>Fecha</th><th>Algoritmo</th><th class="text-end">Registros</th><th class="text-end">Error</th><th>Estado</th></tr></thead><tbody>
+<tr><td class="fw-semibold">v5</td><td>01/12/2026 02:00</td><td>Bosque aleatorio</td><td class="text-end">1 284</td><td class="text-end">7,8 %</td><td><span class="badge-estado b-aprobada">ACTIVO</span></td></tr>
+<tr><td>v4</td><td>01/11/2026 02:00</td><td>Bosque aleatorio</td><td class="text-end">1 247</td><td class="text-end">8,4 %</td><td><span class="badge-estado b-vencida">ANTERIOR</span></td></tr>
+<tr><td>v3</td><td>01/10/2026 02:00</td><td>KNN</td><td class="text-end">1 210</td><td class="text-end">9,9 %</td><td><span class="badge-estado b-vencida">ANTERIOR</span></td></tr>
+<tr class="fila-naranja"><td>v3b</td><td>15/10/2026 10:20</td><td>KNN</td><td class="text-end">1 215</td><td class="text-end">10,6 %</td><td><span class="badge-estado b-rechazada">DESCARTADO</span></td></tr>
+</tbody></table><div class="card-b py-2 text-muted" style="font-size:12.5px">Si un modelo nuevo es peor que el activo, se descarta y se conserva el anterior.</div></div></div>
+<div class="col-lg-5"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Tabla de zonas (COT-006)</h2><button class="btn btn-sm btn-outline-primary">Editar</button></div>
+<table class="table mb-0"><thead><tr><th>Cantón</th><th class="text-end">Temp. °C</th><th class="text-end">Humedad %</th><th class="text-end">Altitud m</th></tr></thead><tbody>
+<tr><td>Santo Domingo</td><td class="text-end">21,4</td><td class="text-end">78</td><td class="text-end">1 160</td></tr>
+<tr><td>Escazú</td><td class="text-end">21,0</td><td class="text-end">75</td><td class="text-end">1 100</td></tr>
+<tr><td>Carrillo</td><td class="text-end">28,6</td><td class="text-end">70</td><td class="text-end">40</td></tr>
+<tr><td>Grecia</td><td class="text-end">22,3</td><td class="text-end">80</td><td class="text-end">1 000</td></tr>
+<tr><td>Cartago</td><td class="text-end">18,1</td><td class="text-end">84</td><td class="text-end">1 435</td></tr>
+</tbody></table><div class="card-b py-2 text-muted" style="font-size:12.5px">Con menos de 20 °C, Nereo recomienda calefacción.</div></div></div>
+</div>
+{% endblock %}

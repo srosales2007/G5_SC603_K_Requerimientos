@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block titulo %}Recuperar contraseña{% endblock %}
+{% block cuerpo %}
+<div class="login-wrap">
+  <section class="login-side">
+    <div class="brand fs-3 fw-bold text-white d-flex align-items-center gap-2"><i class="bi bi-water"></i>Nereo</div>
+    <div><h1>Recupere el acceso a su cuenta.</h1>
+    <p style="max-width:420px;color:#d7ecf2">Le enviaremos un enlace al correo registrado. El enlace vence en 30 minutos.</p></div>
+    <div style="font-size:13px;color:#a9cfdc">© 2026 CR Piscinas</div>
+  </section>
+  <section class="d-flex align-items-center justify-content-center p-4 bg-white">
+    <div style="width:100%;max-width:400px">
+      <h2 class="h1 mb-1">Recuperar contraseña</h2>
+      <p class="text-muted mb-4">Paso 1 de 2 · Ingrese su correo.</p>
+      <div class="alert alert-info py-2 d-flex gap-2 align-items-center" style="font-size:14px"><i class="bi bi-info-circle"></i>Si el correo está registrado recibirá un enlace de recuperación</div>
+      <label class="form-label req">Correo</label>
+      <input class="form-control mb-3" value="ljimenez@crpiscinas.com">
+      <button class="btn btn-primary w-100 mb-4">Enviar enlace</button>
+      <hr>
+      <p class="text-muted mb-3">Paso 2 de 2 · Nueva contraseña (pantalla del enlace)</p>
+      <label class="form-label req">Nueva contraseña</label>
+      <input type="password" class="form-control is-invalid" value="abc123">
+      <div class="invalid-feedback">La contraseña debe tener de 8 a 30 caracteres, al menos una mayúscula y un número</div>
+      <label class="form-label req mt-3">Confirmar contraseña</label>
+      <input type="password" class="form-control mb-3" value="abc123">
+      <button class="btn btn-outline-primary w-100">Guardar contraseña</button>
+      <p class="mt-4 mb-0"><a href="{% url 'usuarios:login' %}"><i class="bi bi-arrow-left"></i> Volver a iniciar sesión</a></p>
+    </div>
+  </section>
+</div>
+{% endblock %}

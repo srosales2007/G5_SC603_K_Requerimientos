@@ -1,0 +1,20 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Bitácora{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><span class="text-muted">Gestión</span>&nbsp;/&nbsp;Bitácora</nav>
+<h1 class="mb-1">Bitácora de auditoría</h1><p class="text-muted">Registro de solo inserción: cada creación, modificación o eliminación queda guardada 24 meses.</p>
+<div class="nr-card">
+<div class="card-h gap-2 flex-wrap">
+  <select class="form-select" style="max-width:170px"><option>Todos los módulos</option></select>
+  <select class="form-select" style="max-width:170px"><option>Todas las acciones</option><option>CREAR</option><option>ACTUALIZAR</option><option>ELIMINAR</option></select>
+  <input type="date" class="form-control" style="max-width:160px" value="2026-12-01"><input type="date" class="form-control" style="max-width:160px" value="2026-12-09">
+  <button class="btn btn-outline-primary ms-auto"><i class="bi bi-file-earmark-excel"></i> Exportar</button></div>
+<table class="table mb-0"><thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Módulo</th><th>Tabla</th><th>ID</th><th>Acción</th><th>Valor anterior → nuevo</th><th>IP</th></tr></thead><tbody>
+<tr><td>09/12/2026 14:31</td><td>ljimenez</td><td>COT</td><td>cotizacion</td><td>87</td><td><span class="badge-estado b-nueva">CREAR</span></td><td>— → {"numero":"COT-2026-00087","estado":"EMITIDA"}</td><td>10.0.0.24</td></tr>
+<tr><td>09/12/2026 14:12</td><td>srosales</td><td>CAT</td><td>producto</td><td>12</td><td><span class="badge-estado b-proceso">ACTUALIZAR</span></td><td>{"precio_venta":432.00} → {"precio_venta":445.00}</td><td>10.0.0.11</td></tr>
+<tr><td>09/12/2026 13:50</td><td>cmora</td><td>INV</td><td>movimiento_inventario</td><td>903</td><td><span class="badge-estado b-nueva">CREAR</span></td><td>— → {"tipo":"ENTRADA","cantidad":40,"bodega":"MONTENEGRO"}</td><td>10.0.0.37</td></tr>
+<tr><td>09/12/2026 11:02</td><td>srosales</td><td>GDU</td><td>usuario</td><td>7</td><td><span class="badge-estado b-proceso">ACTUALIZAR</span></td><td>{"activo":true} → {"activo":false}</td><td>10.0.0.11</td></tr>
+<tr><td>08/12/2026 17:44</td><td>asolano</td><td>CLI</td><td>cliente</td><td>3</td><td><span class="badge-estado b-proceso">ACTUALIZAR</span></td><td>{"telefono":"2672-0010"} → {"telefono":"2672-0011"}</td><td>10.0.0.29</td></tr>
+<tr><td>08/12/2026 16:05</td><td>srosales</td><td>MIG</td><td>carga_migracion</td><td>4</td><td><span class="badge-estado b-rechazada">ELIMINAR</span></td><td>Reversión de carga INVENTARIO (312 registros)</td><td>10.0.0.11</td></tr>
+</tbody></table></div>
+{% endblock %}

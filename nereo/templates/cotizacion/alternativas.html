@@ -1,0 +1,19 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Alternativas{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'solicitudes:lista' %}">Solicitudes</a>&nbsp;/&nbsp;SOL-2026-00145&nbsp;/&nbsp;Alternativas</nav>
+{% with paso=3 %}{% include 'cotizacion/_pasos.html' %}{% endwith %}
+<div class="d-flex align-items-center mb-3"><div><h1 class="mb-0">Tres alternativas de presupuesto</h1><p class="text-muted mb-0">Presupuesto del cliente: <b>US$ 28 000,00</b> · Montos con IVA del 13 %</p></div>
+<button class="btn btn-outline-primary ms-auto"><i class="bi bi-layout-three-columns"></i> Comparar</button></div>
+<div class="row g-3">
+  <div class="col-lg-4"><div class="alt-card"><div class="h"><span class="chip">BÁSICA</span><div class="h1 mt-2 mb-0">US$ 19 742,10</div><div class="text-success fw-semibold" style="font-size:13.5px">US$ 8 257,90 por debajo del presupuesto</div></div>
+    <ul class="list-unstyled p-3 mb-0" style="font-size:14px"><li class="mb-2"><i class="bi bi-check2 text-success"></i> Bomba 1 HP · filtro de arena 19"</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> Repello pulido blanco</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> 1 luz LED blanca</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> Químicos para 3 meses</li></ul>
+    <div class="p-3 pt-0"><button class="btn btn-outline-primary w-100">Seleccionar</button></div></div></div>
+  <div class="col-lg-4"><div class="alt-card recomendada"><div class="h"><span class="chip" style="background:#e4f4ea;color:#2E9E5B"><i class="bi bi-star-fill"></i>INTERMEDIA · dentro del presupuesto</span><div class="h1 mt-2 mb-0">US$ 26 418,35</div><div class="text-success fw-semibold" style="font-size:13.5px">US$ 1 581,65 por debajo del presupuesto</div></div>
+    <ul class="list-unstyled p-3 mb-0" style="font-size:14px"><li class="mb-2"><i class="bi bi-check2 text-success"></i> Bomba Hayward 1,5 HP · filtro Pentair 24"</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> Azulejo vítreo azul 2×2 + cenefa</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> 2 luces LED RGB</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> Químicos ajustados por zona</li></ul>
+    <div class="p-3 pt-0"><a href="{% url 'cotizacion:editar' %}" class="btn btn-primary w-100">Seleccionar</a></div></div></div>
+  <div class="col-lg-4"><div class="alt-card"><div class="h"><span class="chip" style="background:#fdf1e1;color:#a2650f">SUPERIOR</span><div class="h1 mt-2 mb-0">US$ 34 905,80</div><div class="text-danger fw-semibold" style="font-size:13.5px">US$ 6 905,80 sobre el presupuesto</div></div>
+    <ul class="list-unstyled p-3 mb-0" style="font-size:14px"><li class="mb-2"><i class="bi bi-check2 text-success"></i> Bomba de velocidad variable 2 HP</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> Mosaico vítreo degradado</li><li class="mb-2"><i class="bi bi-check2 text-success"></i> 4 luces LED RGB + control Wi-Fi</li><li class="mb-2"><i class="bi bi-x-lg text-danger"></i> <span class="text-danger">ILUMINACION: sin producto disponible</span></li></ul>
+    <div class="p-3 pt-0"><button class="btn btn-outline-secondary w-100" disabled>Alternativa incompleta; coordine con bodega</button></div></div></div>
+</div>
+{% endblock %}

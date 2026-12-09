@@ -1,0 +1,28 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}COT-2026-00087{% endblock %}
+{% block contenido %}
+<div class="d-flex align-items-center mb-3 gap-2"><div><h1 class="mb-0">COT-2026-00087</h1><p class="text-muted mb-0">Vista previa del PDF enviado a admin@vistareal.cr</p></div>
+<div class="ms-auto d-flex gap-2"><button class="btn btn-outline-primary"><i class="bi bi-download"></i> Descargar PDF</button><button class="btn btn-outline-primary"><i class="bi bi-envelope"></i> Reenviar por correo</button><a href="{% url 'cotizacion:aprobar' %}" class="btn btn-primary">Registrar aprobación</a></div></div>
+<div class="alert alert-success py-2 d-flex gap-2 align-items-center"><i class="bi bi-check-circle"></i>Cotización COT-2026-00087 emitida</div>
+<div class="pdf-page">
+  <div class="d-flex justify-content-between align-items-start pb-3 border-bottom">
+    <div><div class="brand fs-3 fw-bold d-flex align-items-center gap-2"><i class="bi bi-water text-secundario"></i>CR Piscinas</div>
+    <div class="text-muted">Montenegro · El Rey · Santa Ana<br>Tel. 2222-0000 · ventas3@crpiscinas.com · www.crpiscinas.com</div></div>
+    <div class="text-end"><div class="h2 mb-0">PRESUPUESTO</div><div class="fw-semibold">COT-2026-00087 · versión 1</div><div>Fecha: 09/12/2026<br>Válido hasta: <b>17/12/2026</b></div></div>
+  </div>
+  <div class="row py-3"><div class="col"><b>Cliente</b><br>Condominio Vista Real · 3101654321<br>Santo Domingo, Heredia · 2290-1122</div><div class="col text-end"><b>Asesora</b><br>Laura Jiménez Vargas<br>Bodega de despacho: MONTENEGRO</div></div>
+  <table class="table table-sm"><thead><tr><th>Cant.</th><th>Unidad</th><th>Código</th><th>Descripción</th><th class="text-end">P. unit.</th><th class="text-end">Desc.</th><th class="text-end">Subtotal</th><th class="text-end">IVA</th></tr></thead><tbody>
+    <tr><td>1</td><td>UNIDAD</td><td>BOM-150</td><td>Bomba Hayward Super Pump 1.5 HP</td><td class="text-end">445,00</td><td class="text-end">0 %</td><td class="text-end">445,00</td><td class="text-end">57,85</td></tr>
+    <tr><td>1</td><td>UNIDAD</td><td>FIL-24A</td><td>Filtro de arena Pentair Triton 24"</td><td class="text-end">735,00</td><td class="text-end">5 %</td><td class="text-end">698,25</td><td class="text-end">90,77</td></tr>
+    <tr><td>90,00</td><td>METRO2</td><td>REV-AZ20</td><td>Azulejo vítreo azul 2x2 cm</td><td class="text-end">38,50</td><td class="text-end">0 %</td><td class="text-end">3 465,00</td><td class="text-end">450,45</td></tr>
+    <tr><td>26,00</td><td>METRO</td><td>CEN-BLA</td><td>Cenefa decorativa blanca 30 cm</td><td class="text-end">15,90</td><td class="text-end">0 %</td><td class="text-end">413,40</td><td class="text-end">53,74</td></tr>
+    <tr><td>2</td><td>UNIDAD</td><td>ILU-RGB2</td><td>Luz LED RGB 25 W</td><td class="text-end">189,00</td><td class="text-end">0 %</td><td class="text-end">378,00</td><td class="text-end">49,14</td></tr>
+    <tr><td>3</td><td>SACO</td><td>QUI-CL25</td><td>Cloro granulado 65 % (25 kg)</td><td class="text-end">126,00</td><td class="text-end">0 %</td><td class="text-end">378,00</td><td class="text-end">49,14</td></tr>
+    <tr><td>1</td><td>SERVICIO</td><td>MO-INST</td><td>Mano de obra: excavación, estructura y acabados</td><td class="text-end">17 600,00</td><td class="text-end">0 %</td><td class="text-end">17 600,00</td><td class="text-end">2 288,00</td></tr>
+  </tbody></table>
+  <div class="d-flex justify-content-between align-items-end">
+    <div class="text-muted" style="max-width:380px;font-size:12px">Condición de pago: CONTADO. Para apartar los materiales se requiere un adelanto; la reserva dura hasta 30 días. Montos en dólares; el equivalente en colones usa el tipo de cambio de venta del BCCR del día de emisión (₡508,35).</div>
+    <table style="min-width:260px"><tr><td>Subtotal</td><td class="text-end">US$ 23 377,65</td></tr><tr><td>IVA 13 %</td><td class="text-end">US$ 3 040,70</td></tr><tr class="fw-bold" style="font-size:15px"><td>TOTAL</td><td class="text-end">US$ 26 418,35</td></tr><tr class="text-muted"><td>Equivalente</td><td class="text-end">₡13 429 768,22</td></tr></table>
+  </div>
+</div>
+{% endblock %}

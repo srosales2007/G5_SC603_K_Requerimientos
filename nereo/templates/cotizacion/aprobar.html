@@ -1,0 +1,24 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Aprobar cotización{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'cotizacion:lista' %}">Cotizaciones</a>&nbsp;/&nbsp;COT-2026-00087&nbsp;/&nbsp;Aprobación</nav>
+{% with paso=5 %}{% include 'cotizacion/_pasos.html' %}{% endwith %}
+<h1 class="mb-3">Aprobar o rechazar COT-2026-00087</h1>
+<div class="alert alert-success py-2 d-flex gap-2 align-items-center"><i class="bi bi-check-circle"></i>Cotización aprobada. Venta VEN-2026-00053 creada</div>
+<div class="row g-3">
+<div class="col-lg-6"><div class="nr-card h-100"><div class="card-h"><h2 class="mb-0"><i class="bi bi-check2-circle text-success"></i> Marcar como aprobada</h2></div><div class="card-b"><div class="row g-3">
+  <div class="col-6"><label class="form-label req">Fecha de aprobación</label><input type="date" class="form-control" value="2026-12-09"></div>
+  <div class="col-6"><label class="form-label req">Medio</label><select class="form-select"><option selected>WHATSAPP</option><option>CORREO</option><option>PRESENCIAL</option></select></div>
+  <div class="col-12"><div class="p-3 rounded" style="background:#f3f8fb"><b>Adelanto y reserva (INV-004)</b><p class="text-muted mb-2" style="font-size:13px">Si el cliente entregó un adelanto, los productos quedan reservados en la bodega de despacho.</p>
+  <div class="row g-2"><div class="col-4"><label class="form-label">Monto adelanto US$</label><input class="form-control" value="8 000,00"></div><div class="col-4"><label class="form-label">Fecha adelanto</label><input type="date" class="form-control" value="2026-12-09"></div><div class="col-4"><label class="form-label">Plazo (días)</label><input class="form-control" value="30"><div class="form-text">1 a 30</div></div></div></div></div>
+  </div><button class="btn btn-primary w-100 mt-3">Marcar como aprobada y reservar</button>
+  <div class="alert alert-info mt-3 mb-0 py-2" style="font-size:13.5px"><i class="bi bi-bookmark-check"></i> Productos reservados hasta 08/01/2027</div>
+</div></div></div>
+<div class="col-lg-6"><div class="nr-card h-100"><div class="card-h"><h2 class="mb-0"><i class="bi bi-x-circle text-danger"></i> Marcar como rechazada</h2></div><div class="card-b">
+  <label class="form-label req">Motivo</label><select class="form-select mb-3"><option>PRECIO</option><option>PLAZO</option><option>ELIGIO OTRO PROVEEDOR</option><option>DESISTIO</option><option>OTRO</option></select>
+  <label class="form-label">Observación</label><textarea class="form-control mb-1" rows="3" placeholder="Máximo 300 caracteres"></textarea><div class="form-text mb-3">El motivo alimenta el reporte de rechazos.</div>
+  <button class="btn btn-outline-danger w-100">Marcar como rechazada</button>
+  <div class="alert alert-warning mt-3 mb-0 py-2" style="font-size:13.5px"><i class="bi bi-exclamation-triangle"></i> Si la cotización vence (8 días) ya no se puede aprobar: se crea una nueva versión.</div>
+</div></div></div>
+</div>
+{% endblock %}

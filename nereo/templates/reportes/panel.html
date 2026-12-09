@@ -1,0 +1,47 @@
+{% extends 'base_interno.html' %}
+{% load static %}
+{% block titulo %}Panel{% endblock %}
+{% block contenido %}
+<div class="d-flex align-items-center mb-3 flex-wrap gap-2">
+  <div><h1 class="mb-0">Panel de indicadores</h1><p class="text-muted mb-0">Buenas tardes, Santiago. Así va CR Piscinas.</p></div>
+  <div class="ms-auto d-flex gap-2">
+    <select class="form-select"><option>ESTE MES</option><option>MES ANTERIOR</option><option>ULTIMOS 3 MESES</option><option>ESTE AÑO</option></select>
+    <button class="btn btn-outline-primary text-nowrap"><i class="bi bi-file-earmark-pdf"></i> Exportar</button>
+  </div>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-6 col-xl"><div class="nr-card kpi"><i class="bi bi-inbox text-secundario"></i><div class="v">148</div><div class="l">Solicitudes recibidas</div></div></div>
+  <div class="col-6 col-xl"><div class="nr-card kpi"><i class="bi bi-file-earmark-text text-secundario"></i><div class="v">87</div><div class="l">Cotizaciones emitidas</div></div></div>
+  <div class="col-6 col-xl"><div class="nr-card kpi"><i class="bi bi-check2-circle text-success"></i><div class="v">41 %</div><div class="l">Tasa de aprobación</div></div></div>
+  <div class="col-6 col-xl"><div class="nr-card kpi"><i class="bi bi-cash-coin text-success"></i><div class="v">US$ 312 450</div><div class="l">Ventas totales · ₡158,8 M</div></div></div>
+  <div class="col-6 col-xl"><div class="nr-card kpi"><i class="bi bi-stopwatch text-warning"></i><div class="v">3,2 h</div><div class="l">Tiempo promedio de atención</div></div></div>
+  <div class="col-6 col-xl"><div class="nr-card kpi" style="border-color:#f3c4c4"><i class="bi bi-exclamation-triangle text-danger"></i><div class="v text-danger">4</div><div class="l">Productos bajo mínimo</div></div></div>
+  <div class="col-6 col-xl"><div class="nr-card kpi"><i class="bi bi-cpu text-secundario"></i><div class="v">7,8 %</div><div class="l">Error promedio de Nereo</div></div></div>
+</div>
+<div class="row g-3">
+  <div class="col-lg-8"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Solicitudes y cotizaciones por mes</h2><span class="chip">2026</span></div>
+    <div class="card-b"><canvas id="g1" height="120"></canvas></div></div></div>
+  <div class="col-lg-4"><div class="nr-card h-100"><div class="card-h"><h2 class="mb-0">Precisión de Nereo</h2><a href="{% url 'cotizacion:modelo' %}" style="font-size:13px">Ver modelo</a></div>
+    <div class="card-b"><canvas id="g2" height="210"></canvas><p class="text-muted mb-0 mt-2" style="font-size:12.5px">Error promedio por versión del modelo (meta ≤ 10 %).</p></div></div></div>
+  <div class="col-lg-6"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Solicitudes sin atender</h2><a href="{% url 'solicitudes:lista' %}" style="font-size:13px">Ver todas</a></div>
+    <table class="table mb-0"><tbody>
+      <tr class="fila-roja"><td>SOL-2026-00148</td><td>Club Deportivo La Sabana</td><td class="text-danger fw-semibold">53 h</td></tr>
+      <tr><td>SOL-2026-00151</td><td>José Pablo Arias Mena</td><td>22 h</td></tr></tbody></table></div></div>
+  <div class="col-lg-6"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Alertas de inventario</h2><a href="{% url 'inventario:existencias' %}" style="font-size:13px">Ir a inventario</a></div>
+    <table class="table mb-0"><tbody>
+      <tr class="fila-roja"><td>ILU-LED</td><td>Luz LED RGB sumergible 35 W</td><td class="text-danger fw-semibold">Sin existencia</td></tr>
+      <tr class="fila-naranja"><td>CEN-BLA</td><td>Cenefa decorativa blanca 30 cm</td><td>Disponible 2 · mín. 20</td></tr>
+      <tr class="fila-naranja"><td>FIL-24A</td><td>Filtro de arena Pentair Triton 24"</td><td>Disponible 4 · mín. 4</td></tr></tbody></table></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/chartjs/chart.umd.js' %}"></script>
+<script>
+Chart.defaults.font.family='Inter'; Chart.defaults.animation=false;
+new Chart(g1,{type:'bar',data:{labels:['Jul','Ago','Sep','Oct','Nov','Dic'],datasets:[
+ {label:'Solicitudes',data:[18,22,25,27,31,25],backgroundColor:'#1CA7B8',borderRadius:6},
+ {label:'Cotizaciones emitidas',data:[10,13,15,16,19,14],backgroundColor:'#0B3C5D',borderRadius:6},
+ {label:'Aprobadas',data:[4,5,6,7,8,6],backgroundColor:'#F2A541',borderRadius:6}]},options:{plugins:{legend:{position:'bottom'}}}});
+new Chart(g2,{type:'line',data:{labels:['v1','v2','v3','v4','v5'],datasets:[{label:'Error promedio (%)',data:[14.2,11.6,9.9,8.4,7.8],borderColor:'#0E7C86',backgroundColor:'rgba(28,167,184,.15)',fill:true,tension:.3}]},options:{plugins:{legend:{display:false}},scales:{y:{min:0,max:16}}}});
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Notificaciones{% endblock %}
+{% block contenido %}
+<h1 class="mb-1">Notificaciones</h1><p class="text-muted">Últimos 90 días. Las no leídas aparecen resaltadas.</p>
+<div class="row g-3">
+<div class="col-lg-8"><div class="nr-card">
+  <div class="card-h gap-2"><select class="form-select" style="max-width:220px"><option>Todos los tipos</option></select><select class="form-select" style="max-width:180px"><option>LEIDA y NO LEIDA</option></select><button class="btn btn-sm btn-outline-primary ms-auto text-nowrap">Marcar todas como leídas</button></div>
+  <div class="list-group list-group-flush">
+    <a class="list-group-item list-group-item-action py-3" style="background:#f0fafb"><div class="d-flex gap-3"><i class="bi bi-inbox fs-4 text-secundario"></i><div class="flex-grow-1"><div class="fw-semibold">Solicitud nueva desde la página web</div><div class="text-muted" style="font-size:13.5px">SOL-2026-00152 · Club Deportivo La Sabana · Piscina DEPORTIVA</div></div><small class="text-muted text-nowrap">hace 12 min</small></div></a>
+    <a class="list-group-item list-group-item-action py-3" style="background:#f0fafb"><div class="d-flex gap-3"><i class="bi bi-exclamation-triangle fs-4 text-danger"></i><div class="flex-grow-1"><div class="fw-semibold">Solicitud sin atender por más de 24 horas</div><div class="text-muted" style="font-size:13.5px">SOL-2026-00148 lleva 53 horas en estado NUEVA</div></div><small class="text-muted text-nowrap">hace 1 h</small></div></a>
+    <a class="list-group-item list-group-item-action py-3" style="background:#f0fafb"><div class="d-flex gap-3"><i class="bi bi-boxes fs-4 text-warning"></i><div class="flex-grow-1"><div class="fw-semibold">Producto bajo el stock mínimo</div><div class="text-muted" style="font-size:13.5px">CEN-BLA Cenefa decorativa blanca · disponible 2 · sugerido reabastecer 38</div></div><small class="text-muted text-nowrap">hace 3 h</small></div></a>
+    <a class="list-group-item list-group-item-action py-3" style="background:#f0fafb"><div class="d-flex gap-3"><i class="bi bi-bookmark-check fs-4 text-warning"></i><div class="flex-grow-1"><div class="fw-semibold">Reserva por vencer en 3 días</div><div class="text-muted" style="font-size:13.5px">RES-0031 · COT-2026-00084 · Hotel Playa Hermosa</div></div><small class="text-muted text-nowrap">hoy 08:00</small></div></a>
+    <a class="list-group-item list-group-item-action py-3"><div class="d-flex gap-3"><i class="bi bi-check2-circle fs-4 text-success"></i><div class="flex-grow-1"><div>Cotización aprobada</div><div class="text-muted" style="font-size:13.5px">COT-2026-00084 · Venta VEN-2026-00052 creada</div></div><small class="text-muted text-nowrap">ayer</small></div></a>
+    <a class="list-group-item list-group-item-action py-3"><div class="d-flex gap-3"><i class="bi bi-arrow-left-right fs-4 text-secundario"></i><div class="flex-grow-1"><div>Traslado registrado hacia su bodega</div><div class="text-muted" style="font-size:13.5px">TRA-2026-00019 · 20 m² de azulejo de Montenegro a Santa Ana</div></div><small class="text-muted text-nowrap">07/12/2026</small></div></a>
+    <a class="list-group-item list-group-item-action py-3"><div class="d-flex gap-3"><i class="bi bi-cpu fs-4 text-secundario"></i><div class="flex-grow-1"><div>Modelo reentrenado</div><div class="text-muted" style="font-size:13.5px">Versión 5 · bosque aleatorio · error promedio 7,8 %</div></div><small class="text-muted text-nowrap">01/12/2026</small></div></a>
+  </div></div></div>
+<div class="col-lg-4"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Preferencias de correo</h2></div><div class="card-b">
+  <p class="text-muted" style="font-size:13.5px">Las notificaciones dentro del sistema no se pueden desactivar.</p>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Solicitud nueva</label></div>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Solicitud sin atender 24 h</label></div>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Cotización por vencer</label></div>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Reserva por vencer</label></div>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Cotización aprobada</label></div>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox"><label class="form-check-label">Traslado registrado</label></div>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Producto bajo mínimo</label></div>
+  <div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox"><label class="form-check-label">Carga de datos terminada</label></div>
+  <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Modelo reentrenado</label></div>
+  <button class="btn btn-primary w-100">Guardar</button></div></div></div>
+</div>
+{% endblock %}

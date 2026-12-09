@@ -1,0 +1,7 @@
+<ul class="nav nav-tabs mb-3">
+  <li class="nav-item"><a class="nav-link {% if tab == 'e' %}active{% endif %}" href="{% url 'inventario:existencias' %}">Existencias</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'en' %}active{% endif %}" href="{% url 'inventario:entrada' %}">Entrada</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 's' %}active{% endif %}" href="{% url 'inventario:salida' %}">Salida y ajuste</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 't' %}active{% endif %}" href="{% url 'inventario:traslado' %}">Traslado</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'r' %}active{% endif %}" href="{% url 'inventario:reservas' %}">Reservas</a></li>
+</ul>

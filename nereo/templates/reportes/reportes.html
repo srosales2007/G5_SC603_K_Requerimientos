@@ -1,0 +1,29 @@
+{% extends 'base_interno.html' %}
+{% load static %}
+{% block titulo %}Reportes{% endblock %}
+{% block contenido %}
+<h1 class="mb-1">Reportes</h1><p class="text-muted">Ventas y cotizaciones (REP-001) · Inventario (REP-002). Exportación a PDF y XLS.</p>
+<div class="nr-card mb-3"><div class="card-b"><div class="row g-3 align-items-end">
+  <div class="col-md-3"><label class="form-label req">Tipo de reporte</label><select class="form-select"><optgroup label="Comercial"><option selected>COTIZACIONES</option><option>VENTAS</option><option>SOLICITUDES</option><option>RECHAZOS POR MOTIVO</option></optgroup><optgroup label="Inventario"><option>EXISTENCIAS</option><option>MOVIMIENTOS</option><option>TRASLADOS</option><option>RESERVAS VIGENTES</option><option>PRODUCTOS BAJO MINIMO</option><option>ROTACION</option></optgroup></select></div>
+  <div class="col-md-2"><label class="form-label req">Desde</label><input type="date" class="form-control" value="2026-07-01"></div>
+  <div class="col-md-2"><label class="form-label req">Hasta</label><input type="date" class="form-control" value="2026-12-09"></div>
+  <div class="col-md-2"><label class="form-label">Asesor</label><select class="form-select"><option>Todos</option></select></div>
+  <div class="col-md-1"><label class="form-label">Estado</label><select class="form-select"><option>Todos</option></select></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Generar</button></div>
+</div></div></div>
+<div class="row g-3">
+<div class="col-lg-5"><div class="nr-card h-100"><div class="card-h"><h2 class="mb-0">Cotizaciones por mes</h2></div><div class="card-b"><canvas id="g" height="220"></canvas></div></div></div>
+<div class="col-lg-7"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Detalle · 87 cotizaciones</h2><div class="d-flex gap-2"><button class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-pdf"></i> Exportar a PDF</button><button class="btn btn-sm btn-outline-primary"><i class="bi bi-file-earmark-excel"></i> Exportar a XLS</button></div></div>
+<table class="table mb-0"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Asesor</th><th>Estado</th><th class="text-end">Subtotal</th><th class="text-end">IVA</th><th class="text-end">Total US$</th></tr></thead><tbody>
+<tr><td>COT-2026-00087</td><td>09/12</td><td>Condominio Vista Real</td><td>L. Jiménez</td><td>EMITIDA</td><td class="text-end">23 377,65</td><td class="text-end">3 040,70</td><td class="text-end">26 418,35</td></tr>
+<tr><td>COT-2026-00084</td><td>04/12</td><td>Hotel Playa Hermosa</td><td>A. Solano</td><td>APROBADA</td><td class="text-end">52 125,75</td><td class="text-end">6 776,35</td><td class="text-end">58 902,10</td></tr>
+<tr><td>COT-2026-00081</td><td>02/12</td><td>Mariana Chaves Soto</td><td>M. F. Rojas</td><td>EMITIDA</td><td class="text-end">12 274,34</td><td class="text-end">1 595,66</td><td class="text-end">13 870,00</td></tr>
+<tr><td>COT-2026-00075</td><td>20/11</td><td>José Pablo Arias Mena</td><td>L. Jiménez</td><td>VENCIDA</td><td class="text-end">9 947,43</td><td class="text-end">1 293,17</td><td class="text-end">11 240,60</td></tr>
+<tr class="fw-semibold" style="background:#f3f8fb"><td colspan="5">Total del periodo</td><td class="text-end">1 528 410,00</td><td class="text-end">198 693,30</td><td class="text-end">1 727 103,30</td></tr>
+</tbody></table></div></div></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'vendor/chartjs/chart.umd.js' %}"></script>
+<script>Chart.defaults.font.family='Inter';Chart.defaults.animation=false;
+new Chart(g,{type:'bar',data:{labels:['Jul','Ago','Sep','Oct','Nov','Dic'],datasets:[{label:'Emitidas',data:[10,13,15,16,19,14],backgroundColor:'#0B3C5D',borderRadius:6},{label:'Aprobadas',data:[4,5,6,7,8,6],backgroundColor:'#2E9E5B',borderRadius:6},{label:'Rechazadas',data:[3,4,4,5,6,3],backgroundColor:'#D64545',borderRadius:6}]},options:{plugins:{legend:{position:'bottom'}}}});</script>
+{% endblock %}

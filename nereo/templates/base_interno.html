@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block cuerpo %}
+<div class="nr-shell">
+<aside class="nr-sidebar">
+  <div class="brand"><i class="bi bi-water"></i>Nereo</div>
+  <div class="sub">CR Piscinas · Sistema de estimación, cotización e inventario</div>
+  {% for sec, items in menu %}
+    <div class="sec">{{ sec }}</div>
+    {% for url, icono, nombre, roles in items %}
+      <a href="{% url url %}" class="{% if activo == url %}active{% endif %}"><i class="bi {{ icono }}"></i>{{ nombre }}</a>
+    {% endfor %}
+  {% endfor %}
+</aside>
+<div class="nr-main">
+  <header class="nr-top">
+    <div class="d-md-none brand fw-bold"><i class="bi bi-list fs-4 me-1"></i>Nereo</div>
+    <div class="flex-grow-1">
+      <div class="input-group" style="max-width:360px">
+        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+        <input class="form-control" placeholder="Buscar cliente, cotización o producto">
+      </div>
+    </div>
+    <span class="chip d-none d-md-inline-flex"><i class="bi bi-currency-exchange"></i>Tipo de cambio BCCR: ₡{{ tipo_cambio }}</span>
+    <a href="#" class="nr-help" title="Ayuda de esta pantalla (RNF-005)"><i class="bi bi-question-circle"></i></a>
+    <a href="{% url 'notificaciones:lista' %}" class="position-relative text-primary fs-5" title="Notificaciones">
+      <i class="bi bi-bell"></i><span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:10px">{{ no_leidas }}</span>
+    </a>
+    <div class="d-flex align-items-center gap-2 ps-2 border-start">
+      <div class="rounded-circle bg-secundario text-white d-flex align-items-center justify-content-center" style="width:36px;height:36px;font-weight:600">{{ usuario.nombre|slice:":1" }}</div>
+      <div class="lh-sm d-none d-md-block"><div class="fw-semibold" style="font-size:14px">{{ usuario.nombre }}</div><div class="text-muted" style="font-size:12px">{{ usuario.rol }}</div></div>
+      <a href="{% url 'usuarios:salir' %}" class="btn btn-sm btn-outline-primary ms-2 btn-salir text-nowrap"><i class="bi bi-box-arrow-right"></i><span> Cerrar sesión</span></a>
+    </div>
+  </header>
+  <main class="nr-content">
+    {% if mensaje %}
+    <div class="alert alert-{{ mensaje.tipo }} d-flex align-items-center gap-2 py-2" role="alert">
+      <i class="bi {% if mensaje.tipo == 'success' %}bi-check-circle{% elif mensaje.tipo == 'danger' %}bi-x-circle{% else %}bi-exclamation-triangle{% endif %}"></i>{{ mensaje.texto }}
+    </div>
+    {% endif %}
+    {% block contenido %}{% endblock %}
+  </main>
+</div>
+</div>
+{% endblock %}

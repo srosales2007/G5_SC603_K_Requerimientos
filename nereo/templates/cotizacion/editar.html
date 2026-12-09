@@ -1,0 +1,35 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Cotización{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'cotizacion:lista' %}">Cotizaciones</a>&nbsp;/&nbsp;Nueva cotización</nav>
+{% with paso=4 %}{% include 'cotizacion/_pasos.html' %}{% endwith %}
+<div class="d-flex align-items-center mb-3"><div><h1 class="mb-0">Revisar y emitir cotización</h1><p class="text-muted mb-0">Alternativa INTERMEDIA · Condominio Vista Real · Asesora: Laura Jiménez</p></div></div>
+<div class="row g-3">
+<div class="col-xl-8"><div class="nr-card">
+<div class="card-h"><h2 class="mb-0">Líneas</h2><button class="btn btn-sm btn-outline-primary"><i class="bi bi-plus-circle"></i> Agregar producto</button></div>
+<table class="table mb-0"><thead><tr><th>Código</th><th>Producto</th><th class="text-end">Cant.</th><th class="text-end">Precio US$</th><th class="text-end">Desc. %</th><th class="text-end">Subtotal US$</th><th></th></tr></thead><tbody>
+<tr><td>BOM-150</td><td>Bomba Hayward Super Pump 1.5 HP</td><td class="text-end">1</td><td class="text-end">445,00</td><td class="text-end">0</td><td class="text-end">445,00</td><td><i class="bi bi-trash3 text-danger"></i></td></tr>
+<tr><td>FIL-24A</td><td>Filtro de arena Pentair Triton 24"</td><td class="text-end">1</td><td class="text-end">735,00</td><td class="text-end">5</td><td class="text-end">698,25</td><td><i class="bi bi-trash3 text-danger"></i></td></tr>
+<tr><td>REV-AZ20</td><td>Azulejo vítreo azul 2x2 cm <span class="chip ms-1" style="font-size:11px;background:#fdf1e1;color:#a2650f">Ajustado por el asesor</span></td><td class="text-end">90,00</td><td class="text-end">38,50</td><td class="text-end">0</td><td class="text-end">3 465,00</td><td><i class="bi bi-trash3 text-danger"></i></td></tr>
+<tr><td>CEN-BLA</td><td>Cenefa decorativa blanca 30 cm</td><td class="text-end">26,00</td><td class="text-end">15,90</td><td class="text-end">0</td><td class="text-end">413,40</td><td><i class="bi bi-trash3 text-danger"></i></td></tr>
+<tr><td>ILU-RGB2</td><td>Luz LED RGB 25 W (sustituye ILU-LED)</td><td class="text-end">2</td><td class="text-end">189,00</td><td class="text-end">0</td><td class="text-end">378,00</td><td><i class="bi bi-trash3 text-danger"></i></td></tr>
+<tr><td>QUI-CL25</td><td>Cloro granulado 65 % (25 kg)</td><td class="text-end">3</td><td class="text-end">126,00</td><td class="text-end">0</td><td class="text-end">378,00</td><td><i class="bi bi-trash3 text-danger"></i></td></tr>
+<tr><td>MO-INST</td><td>Mano de obra: excavación, estructura y acabados</td><td class="text-end">1</td><td class="text-end">17 600,00</td><td class="text-end">0</td><td class="text-end">17 600,00</td><td><i class="bi bi-trash3 text-danger"></i></td></tr>
+</tbody></table></div></div>
+<div class="col-xl-4"><div class="nr-card"><div class="card-b">
+  <div class="row g-3">
+  <div class="col-12"><label class="form-label req">Bodega de despacho</label><select class="form-select">{% for b in D.BODEGAS %}<option {% if b == 'MONTENEGRO' %}selected{% endif %}>{{ b }}</option>{% endfor %}</select></div>
+  <div class="col-6"><label class="form-label req">Vigencia (días)</label><input class="form-control" value="8"><div class="form-text">1 a 30</div></div>
+  <div class="col-6"><label class="form-label req">Condición de pago</label><select class="form-select"><option>CONTADO</option><option>CREDITO</option></select></div>
+  <div class="col-12"><label class="form-label">Notas</label><textarea class="form-control" rows="2">Incluye instalación y puesta en marcha.</textarea></div>
+  </div>
+  <hr>
+  <div class="d-flex justify-content-between"><span>Subtotal</span><span>US$ 23 377,65</span></div>
+  <div class="d-flex justify-content-between"><span>IVA 13 %</span><span>US$ 3 040,70</span></div>
+  <div class="d-flex justify-content-between h2 mt-2"><span>Total</span><span>US$ 26 418,35</span></div>
+  <div class="d-flex justify-content-between text-muted" style="font-size:13px"><span>Equivalente (TC BCCR ₡508,35)</span><span>₡13 429 768,22</span></div>
+  <div class="text-muted mt-1" style="font-size:12.5px">Vence el 17/12/2026. La emisión no reserva productos.</div>
+  <a href="{% url 'cotizacion:pdf' %}" class="btn btn-primary w-100 mt-3"><i class="bi bi-file-earmark-pdf"></i> Emitir cotización</a>
+</div></div></div>
+</div>
+{% endblock %}

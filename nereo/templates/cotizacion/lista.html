@@ -1,0 +1,13 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Cotizaciones{% endblock %}
+{% block contenido %}
+<div class="d-flex align-items-center mb-3"><div><h1 class="mb-0">Cotizaciones</h1><p class="text-muted mb-0">Las cotizaciones vencen automáticamente al cumplirse su vigencia.</p></div></div>
+<div class="nr-card">
+<div class="card-h gap-2"><input class="form-control" style="max-width:260px" placeholder="Número o cliente"><select class="form-select" style="max-width:170px"><option>Estado: todos</option><option>EMITIDA</option><option>APROBADA</option><option>VENCIDA</option><option>RECHAZADA</option><option>REEMPLAZADA</option></select></div>
+<table class="table mb-0"><thead><tr><th>Número</th><th>Fecha</th><th>Cliente</th><th>Asesor</th><th>Alternativa</th><th class="text-end">Total US$</th><th>Vence</th><th>Estado</th><th class="text-end">Acciones</th></tr></thead><tbody>
+{% for c in D.COTIZACIONES %}
+<tr><td class="fw-semibold">{{ c.num }}</td><td>{{ c.fecha }}</td><td>{{ c.cliente }}</td><td>{{ c.asesor }}</td><td>{{ c.alt }}</td><td class="text-end">{{ c.total }}</td><td>{{ c.vence }}</td>
+<td><span class="badge-estado {% if c.estado == 'EMITIDA' %}b-cotizada{% elif c.estado == 'APROBADA' %}b-aprobada{% elif c.estado == 'RECHAZADA' %}b-rechazada{% else %}b-vencida{% endif %}">{{ c.estado }}</span></td>
+<td class="text-end text-nowrap"><a href="{% url 'cotizacion:pdf' %}" class="btn btn-sm btn-outline-primary" title="PDF"><i class="bi bi-file-earmark-pdf"></i></a> {% if c.estado == 'EMITIDA' %}<a href="{% url 'cotizacion:aprobar' %}" class="btn btn-sm btn-primary">Aprobar / rechazar</a>{% elif c.estado == 'VENCIDA' %}<button class="btn btn-sm btn-outline-primary">Crear nueva versión</button>{% endif %}</td></tr>
+{% endfor %}</tbody></table></div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Registrar solicitud{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'solicitudes:lista' %}">Solicitudes</a>&nbsp;/&nbsp;Registrar solicitud</nav>
+<h1 class="mb-1">Registrar solicitud</h1><p class="text-muted">Para clientes que escriben por WhatsApp, llaman o visitan la tienda.</p>
+<div class="row g-3">
+<div class="col-lg-9"><div class="nr-card"><div class="card-b"><div class="row g-3">
+  <div class="col-md-8"><label class="form-label req">Cliente</label><div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" value="Condominio Vista Real · 3101654321"><a href="{% url 'clientes:nuevo' %}" class="btn btn-outline-primary">Nuevo cliente</a></div></div>
+  <div class="col-md-4"><label class="form-label req">Origen</label><select class="form-select"><option>WHATSAPP</option><option selected>TELEFONO</option><option>TIENDA</option></select></div>
+  {% include 'solicitudes/_medidas.html' %}
+</div>
+<div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+  <button class="btn btn-outline-secondary">Guardar borrador</button><button class="btn btn-primary"><i class="bi bi-check2"></i> Guardar solicitud</button>
+</div></div></div></div>
+<div class="col-lg-3"><div class="nr-card"><div class="card-b">
+  <h3>Siguiente paso</h3><p class="text-muted" style="font-size:13.5px">Al guardar, la solicitud queda con número SOL-AAAA-NNNNN y asignada a usted. Luego puede generar la estimación con Nereo.</p>
+  <a href="{% url 'cotizacion:estimacion' %}" class="btn btn-acento w-100"><i class="bi bi-cpu"></i> Generar estimación con Nereo</a>
+</div></div></div>
+</div>
+{% endblock %}

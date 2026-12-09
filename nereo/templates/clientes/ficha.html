@@ -1,0 +1,22 @@
+{% extends 'base_interno.html' %}
+{% block titulo %}Ficha del cliente{% endblock %}
+{% block contenido %}
+<nav class="breadcrumb"><a href="{% url 'clientes:lista' %}">Clientes</a>&nbsp;/&nbsp;Condominio Vista Real</nav>
+<div class="d-flex align-items-center mb-3"><h1 class="mb-0">Condominio Vista Real</h1><span class="badge-estado b-aprobada ms-3">ACTIVO</span>
+<div class="ms-auto d-flex gap-2"><button class="btn btn-outline-primary"><i class="bi bi-pencil-square"></i> Editar</button><button class="btn btn-outline-danger"><i class="bi bi-trash3"></i> Desactivar</button></div></div>
+<div class="alert alert-warning py-2 d-flex gap-2 align-items-center"><i class="bi bi-exclamation-triangle"></i>El cliente tiene cotizaciones vigentes; ciérrelas antes de desactivarlo</div>
+<div class="row g-3">
+<div class="col-lg-4"><div class="nr-card"><div class="card-b" style="font-size:14px">
+  <div class="text-muted">Tipo</div><div class="mb-2">EMPRESA · 3101654321</div>
+  <div class="text-muted">Contacto</div><div class="mb-2"><i class="bi bi-telephone"></i> 2290-1122<br><i class="bi bi-envelope"></i> admin@vistareal.cr</div>
+  <div class="text-muted">Ubicación</div><div class="mb-2"><i class="bi bi-geo-alt"></i> Santo Domingo, Heredia</div>
+  <div class="text-muted">Registrado</div><div>14/09/2026 · origen WEB</div>
+</div></div></div>
+<div class="col-lg-8"><div class="nr-card"><div class="card-h"><h2 class="mb-0">Historial</h2>
+<ul class="nav nav-pills" style="font-size:13.5px"><li class="nav-item"><a class="nav-link active py-1">Cotizaciones (3)</a></li><li class="nav-item"><a class="nav-link py-1">Solicitudes (3)</a></li><li class="nav-item"><a class="nav-link py-1">Ventas (1)</a></li></ul></div>
+<table class="table mb-0"><thead><tr><th>Número</th><th>Fecha</th><th class="text-end">Total US$</th><th>Estado</th></tr></thead><tbody>
+<tr><td>COT-2026-00087</td><td>09/12/2026</td><td class="text-end">26 418,35</td><td><span class="badge-estado b-cotizada">EMITIDA</span></td></tr>
+<tr><td>COT-2026-00071</td><td>15/11/2026</td><td class="text-end">24 980,00</td><td><span class="badge-estado b-rechazada">RECHAZADA</span></td></tr>
+<tr><td>COT-2026-00052</td><td>02/10/2026</td><td class="text-end">3 120,40</td><td><span class="badge-estado b-aprobada">APROBADA</span></td></tr>
+</tbody></table></div></div></div>
+{% endblock %}
